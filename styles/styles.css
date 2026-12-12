@@ -1,0 +1,214 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", sans-serif;
+}
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    width: 100%;
+    height: 80px;
+    background-color: #ffffff;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* Mas malinis na modern shadow */
+    z-index: 1000;
+}
+.navbar-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0 40px 0 5px;
+}
+.nav-links {
+    list-style: none;
+    display: flex;
+    margin: 0 auto;
+    font-size: 15px;
+}   
+.navbar a {
+    text-align: center;
+    text-decoration: none;
+    color: #a6a6a6;
+    display: block;
+    padding: 15px 50px;
+}
+
+.navbar-logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    flex-shrink: 0; /* Prevents the logo from squishing on smaller screens */
+}
+
+.navbar-logo img{
+   height: 70px;          /* Slightly sleeker height for modern navbars (55px–65px is ideal) */
+    width: auto;           /* Maintains exact aspect ratio without stretching */
+    max-width: 100%;       /* Prevents overflow on mobile screens */
+    display: block;
+    object-fit: contain;   /* Keeps edges sharp */
+    transition: transform 0.2s ease; /* Subtle polish when hovered */
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.nav-links a {
+    color: #888888; 
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #004f0c;
+    font-weight: 600;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(15, 23, 42, 0.85) 0%, rgba(20, 90, 50, 0.5) 100%);
+    z-index: 1;
+}
+
+.hero-section{
+    position: relative;
+    width: 100%;
+    min-height: 550px;
+    margin-top: 80px;
+
+   
+    background-image: url("../images/background.svg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    align-items: center;
+    padding: 60px 8%;
+}
+
+.hero-content {
+    max-width: 1000px;
+    color: #ffffff;
+    text-align: left;
+    z-index: 2;
+}
+
+.hero-badge {
+    display: inline-block;
+    background-color: #1f7600;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 20px;
+    margin-bottom: 50px;
+}
+
+.hero-content h1 {
+    font-size: 65px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.hero-content p{
+    font-size: 20px;
+    line-height: 1.6;
+}
+.trusted-partners {
+    background-color: #f4f9fb;
+    border-top: 1px solid #e2eef3;
+    border-bottom: 1px solid #e2eef3;
+    padding: 36px 8%;
+    text-align: center;
+}
+
+.trust-title {
+    color: #64748b;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 50px;
+}
+
+.partner-logos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 55px;
+    flex-wrap: wrap;
+}
+
+.partner-logos img {
+    height: 60px;
+    width: auto;
+    object-fit: contain;
+    opacity: 0.9;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.partner-logos img:hover {
+    opacity: 1;
+    transform: translateY(-3px);
+}
+
+.solutions-section {
+    padding: 80px 8%;
+    background-color: #ffffff;
+}
+
+/* Tugma na ito sa class="solutions-container" mo */
+.solutions-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.solution-card {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.solution-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+}
+
+.solution-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Spacing para sa h3 at p kahit walang extra wrapper div */
+.solution-card h3 {
+    font-size: 20px;
+    color: #0f172a;
+    margin: 22px 24px 10px 24px;
+}
+
+.solution-card p {
+    font-size: 15px;
+    color: #475569;
+    line-height: 1.6;
+    margin: 0 24px 26px 24px;
+}
