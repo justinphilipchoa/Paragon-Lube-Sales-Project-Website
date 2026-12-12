@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paragon Lube Sales</title>
+    <link rel="stylesheet" href="styles/styles.css">
+</head>
+<body>
+    <!-- navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">  
+            <div class="navbar-logo">
+                <a href="#home"><img src="images/logo.svg" alt="Paragon Lube Sales Logo"></a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#resources">Resources</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>        
+        </div>       
+    </nav> 
+
+    <!-- home section -->
+    <section id="home" class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <span class="hero-badge">PARTNER DISTRIBUTOR OF CALTEX PHILIPPINES</span>
+            <h1>Powering Progress Across <span style="color: #00a0c0;">Northern & Central Luzon.</span></h1>
+            <p>Delivering peak engine performance and industrial reliability across Regions 1, 2, and Nueva Ecija.</p>
+        </div>
+    </section>
+
+    <!-- trusted partners -->
+    
+   <div class="trusted-partners">
+    <h2 class="trust-title">TRUSTED BRANDS & PARTNERS</h2>
+    <div class="partner-logos">
+        <img src="images/caltex-logo.png" alt="Caltex Logo">
+        <img src="images/havoline-logo.png" alt="Havoline Logo">
+        <img src="images/delo-logo.png" alt="Delo Logo">
+        <img src="images/techron-logo.png" alt="Techron Logo">
+        <img src="images/bosch-logo.png" alt="Bosch Logo">
+    </div>
+    </div>
+
+
+<section id="products" class="solutions-section">
+    <div class="solutions-container">
+        <div class="solution-card">
+            <img src="images/private-vehicle.avif" alt="Private Vehicle">
+            <h3>Private Vehicles</h3>
+            <p>Complete engine protection and peak performance for your daily drive.</p>
+        </div>
+
+        <div class="solution-card">
+            <img src="images/industrial-vehicle.avif" alt="Industrial Vehicles">
+            <h3>Industrial Solutions</h3>
+            <p>Specialized, high-performance lubricants for light to heavy industry.</p>
+        </div>
+
+        <div class="solution-card">
+            <img src="images/commercial-vehicle.avif" alt="Commercial Vehicles">
+            <h3>Commercial Vehicles</h3>
+            <p>Heavy-duty fleet lubrication built to extend oil life and minimize downtime.</p>
+        </div>
+    </div>
+</section>
+
+
+    <script>
+        const sections = document.querySelectorAll("section[id]");
+        const navLinks = document.querySelectorAll(".nav-links a");
+
+        function updateActiveLink() {
+            let currentSection = "home";
+
+            sections.forEach((section) => {
+                const sectionTop = section.offsetTop - 150;
+                if (window.scrollY >= sectionTop) {
+                    currentSection = section.getAttribute("id");
+                }
+            });
+
+            navLinks.forEach((link) => {
+                link.classList.remove("active");
+                if (link.getAttribute("href") === `#${currentSection}`) {
+                    link.classList.add("active");
+                }
+            });
+        }
+
+        window.addEventListener("scroll", updateActiveLink);
+
+        navLinks.forEach((link) => {
+            link.addEventListener("click", function () {
+                navLinks.forEach((item) => item.classList.remove("active"));
+                this.classList.add("active");
+            });
+        });
+    </script>
+</body>
+</html>
